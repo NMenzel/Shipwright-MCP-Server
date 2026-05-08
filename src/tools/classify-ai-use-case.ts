@@ -22,7 +22,8 @@ interface ClassificationResult {
 
 const PROHIBITED_PATTERNS = [
   { pattern: /secret|password|api.?key|credential|token/i, reason: "Secrets or credentials referenced in prompts" },
-  { pattern: /autonomous.*merge|auto.*deploy|self.*deploy|autonomous.*push/i, reason: "Autonomous merge or deployment detected" },
+  { pattern: /autonomous.*merge|auto.*deploy|self.*deploy|autonomous.*push|merge.*autonomous|auto.*merge/i, reason: "Autonomous merge or deployment detected" },
+  { pattern: /\bmerge\b.*\bautonomous/i, reason: "Autonomous merge action detected" },
 ];
 
 const RESTRICTED_KEYWORDS = [
