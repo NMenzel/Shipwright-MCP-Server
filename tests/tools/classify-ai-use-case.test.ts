@@ -8,12 +8,35 @@ describe("classifyAiUseCase", () => {
     expect(result.humanApprovalRequired).toBe(false);
   });
 
-  it("classifies use case with secrets as prohibited", () => {
+  it("classifies use case with secrets dataTypes as prohibited", () => {
     const result = classifyAiUseCase({
-      description: "Review code that includes API key validation",
-      dataTypes: ["api key", "credentials"],
+      description: "Review code that handles secrets",
+      dataTypes: ["credentials"],
     });
     expect(result.classification).toBe("prohibited");
+  });
+
+  it("does NOT prohibit legitimate token-related descriptions", () => {
+    const result = classifyAiUseCase({
+      description: "Implement CSRF token validation on form submissions",
+    });
+    expect(result.classification).not.toBe("prohibited");
+  });
+
+  it("does NOT prohibit JWT token refresh implementation", () => {
+    const result = classifyAiUseCase({
+      description: "Add JWT token refresh endpoint to the auth service",
+    });
+    expect(result.classification).not.toBe("prohibited");
+  });
+
+  it("classifies canSendExternalMessages as restricted", () => {
+    const result = classifyAiUseCase({
+      description: "AI assistant that sends Slack notifications",
+      canSendExternalMessages: true,
+    });
+    expect(result.classification).toBe("restricted");
+    expect(result.requiredControls.some((c) => /message|audit/i.test(c))).toBe(true);
   });
 
   it("classifies secrets in description as prohibited", () => {

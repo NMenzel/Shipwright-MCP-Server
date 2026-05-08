@@ -8,7 +8,7 @@ export function registerResources(server: McpServer, index: KnowledgeIndex) {
 
   for (const meta of resources) {
     server.registerResource(
-      meta.uri,
+      meta.name,
       meta.uri,
       {
         title: meta.name,

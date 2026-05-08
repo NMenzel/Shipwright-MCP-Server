@@ -2,11 +2,7 @@ import path from "path";
 import fs from "fs";
 
 const ALLOWED_EXTENSIONS = new Set([".md", ".json"]);
-const BLOCKED_SEGMENTS = [".env", ".git", "node_modules", "build"];
-
-export function resolveDocsRoot(docsPath: string): string {
-  return path.resolve(docsPath);
-}
+const BLOCKED_SEGMENTS = new Set(["node_modules", "build"]);
 
 export function isSafePath(docsRoot: string, filePath: string): boolean {
   const resolved = path.resolve(filePath);
@@ -24,7 +20,7 @@ export function isSafePath(docsRoot: string, filePath: string): boolean {
   const relative = path.relative(normalizedRoot, resolved);
   const parts = relative.split(path.sep);
   for (const part of parts) {
-    if (part.startsWith(".") || BLOCKED_SEGMENTS.some((b) => part.startsWith(b))) {
+    if (part.startsWith(".") || BLOCKED_SEGMENTS.has(part)) {
       return false;
     }
   }

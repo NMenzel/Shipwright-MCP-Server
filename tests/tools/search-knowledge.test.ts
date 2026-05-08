@@ -23,7 +23,7 @@ describe("searchKnowledge tool", () => {
     expect(result.results.length).toBeGreaterThan(0);
   });
 
-  it("each result has required fields", () => {
+  it("each result has required fields and no filesystem path", () => {
     const result = searchKnowledge(index, { query: "test" });
     for (const r of result.results) {
       expect(typeof r.id).toBe("string");
@@ -31,6 +31,7 @@ describe("searchKnowledge tool", () => {
       expect(typeof r.uri).toBe("string");
       expect(typeof r.score).toBe("number");
       expect(Array.isArray(r.tags)).toBe(true);
+      expect((r as Record<string, unknown>).path).toBeUndefined();
     }
   });
 
@@ -52,5 +53,9 @@ describe("searchKnowledge tool", () => {
 
   it("throws for limit over 20", () => {
     expect(() => searchKnowledge(index, { query: "test", limit: 25 })).toThrow();
+  });
+
+  it("throws for query that tokenizes to nothing", () => {
+    expect(() => searchKnowledge(index, { query: "..." })).toThrow("no searchable terms");
   });
 });

@@ -21,15 +21,23 @@ interface ClassificationResult {
 }
 
 const PROHIBITED_PATTERNS = [
-  { pattern: /secret|password|api.?key|credential|token/i, reason: "Secrets or credentials referenced in prompts" },
-  { pattern: /autonomous.*merge|auto.*deploy|self.*deploy|autonomous.*push|merge.*autonomous|auto.*merge/i, reason: "Autonomous merge or deployment detected" },
-  { pattern: /\bmerge\b.*\bautonomous/i, reason: "Autonomous merge action detected" },
+  {
+    // Match credential values in-prompt — NOT token-related code (JWT, CSRF, pagination)
+    pattern: /\b(api[_\s-]?key|api[_\s-]?secret|secret[_\s-]?key|private[_\s-]?key|client[_\s-]?secret)\b|(?<!\w)(password|credential)(?!\s*(validation|check|field|input|form|reset|strength))/i,
+    reason: "Secrets or credentials referenced in AI prompt scope",
+  },
+  {
+    // Catch both "autonomous...merge" and "merges...autonomously"
+    pattern: /autonomous.*merge|auto.*deploy|self.*deploy|autonomous.*push|merge.*autonomous|auto.*merge/i,
+    reason: "Autonomous merge or deployment detected",
+  },
 ];
 
 const RESTRICTED_KEYWORDS = [
   "auth", "authentication", "authorization", "migration", "database schema",
   "infrastructure", "terraform", "kubernetes", "production", "payment",
   "compliance", "legal", "gdpr", "hipaa", "pci",
+  "oauth", "jwt", "token refresh", "access token",
 ];
 
 export function classifyAiUseCase(rawInput: unknown): ClassificationResult {
@@ -83,12 +91,14 @@ export function classifyAiUseCase(rawInput: unknown): ClassificationResult {
   if (
     input.canAccessCustomerData ||
     input.canWriteToRepo ||
+    input.canSendExternalMessages ||
     isRestrictedByKeyword ||
     hasRestrictedTools
   ) {
     const controls: string[] = [];
     if (input.canAccessCustomerData) controls.push("Data Processing Agreement required", "PII handling policy must apply");
     if (input.canWriteToRepo) controls.push("All repo writes require human review before merge", "Branch protection rules must be active");
+    if (input.canSendExternalMessages) controls.push("All external message recipients and content must be human-approved", "Message audit log required", "Rate limiting and scope restriction required");
     if (isRestrictedByKeyword) controls.push("Human expert review required", "Non-inferiority evaluation before production use");
     if (hasRestrictedTools) controls.push("Tool access must be scoped to minimum necessary", "Audit log required");
 

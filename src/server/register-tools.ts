@@ -1,16 +1,16 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import type { KnowledgeIndex } from "../knowledge/types.js";
-import { searchKnowledge, SearchKnowledgeSchema } from "../tools/search-knowledge.js";
-import { getStandard, GetStandardSchema } from "../tools/get-standard.js";
-import { getControlSet, GetControlSetSchema } from "../tools/get-control-set.js";
-import { getReviewChecklist, GetReviewChecklistSchema } from "../tools/get-review-checklist.js";
-import { getPromptTemplate, GetPromptTemplateSchema } from "../tools/get-prompt-template.js";
-import { classifyAiUseCase, ClassifyAiUseCaseSchema } from "../tools/classify-ai-use-case.js";
-import { buildContextPack, BuildContextPackSchema } from "../tools/build-context-pack.js";
-import { getAgentPermissionModel, GetAgentPermissionModelSchema } from "../tools/get-agent-permission-model.js";
-import { getTokenOptimizationGuidance, GetTokenOptimizationGuidanceSchema } from "../tools/get-token-optimization-guidance.js";
-import { getAccessibilityReviewGuidance, GetAccessibilityReviewGuidanceSchema } from "../tools/get-accessibility-review-guidance.js";
+import { searchKnowledge } from "../tools/search-knowledge.js";
+import { getStandard } from "../tools/get-standard.js";
+import { getControlSet } from "../tools/get-control-set.js";
+import { getReviewChecklist } from "../tools/get-review-checklist.js";
+import { getPromptTemplate } from "../tools/get-prompt-template.js";
+import { classifyAiUseCase } from "../tools/classify-ai-use-case.js";
+import { buildContextPack } from "../tools/build-context-pack.js";
+import { getAgentPermissionModel } from "../tools/get-agent-permission-model.js";
+import { getTokenOptimizationGuidance } from "../tools/get-token-optimization-guidance.js";
+import { getAccessibilityReviewGuidance } from "../tools/get-accessibility-review-guidance.js";
 
 function toContent(data: unknown): { content: Array<{ type: "text"; text: string }> } {
   return { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] };

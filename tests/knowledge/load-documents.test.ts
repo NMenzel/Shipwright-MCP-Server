@@ -46,4 +46,16 @@ describe("loadDocuments", () => {
     const docs = loadDocuments(path.join(FIXTURE_DOCS, "nonexistent"));
     expect(docs).toEqual([]);
   });
+
+  it("all documents have unique URIs", () => {
+    const docs = loadDocuments(FIXTURE_DOCS);
+    const uris = docs.map((d) => d.uri);
+    expect(new Set(uris).size).toBe(uris.length);
+  });
+
+  it("URI contains full slug path, not just filename stem", () => {
+    const docs = loadDocuments(FIXTURE_DOCS);
+    const standard = docs.find((d) => d.id === "standard.test-standard");
+    expect(standard?.uri).toBe("ai-lab://standard/standards/test-standard");
+  });
 });

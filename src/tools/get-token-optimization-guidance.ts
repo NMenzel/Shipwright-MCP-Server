@@ -49,7 +49,7 @@ export function getTokenOptimizationGuidance(rawInput: unknown) {
         rules: [
           "Include relevant context but exclude unrelated code",
           "Specify output format explicitly",
-          "State constraints and constraints inline",
+          "State goals and constraints inline",
           "Use structured output for machine-readable results",
           "Avoid re-explaining things already stated in system prompt",
         ],

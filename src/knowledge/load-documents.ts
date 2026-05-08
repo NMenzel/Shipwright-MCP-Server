@@ -53,7 +53,7 @@ export function loadDocuments(docsRoot: string): KnowledgeDocument[] {
       const pathType = typeFromPath(filePath);
       const type = pathType ?? parsed.type;
 
-      const uri = `ai-lab://${type}/${slug.split("/").pop() ?? slug}`;
+      const uri = `ai-lab://${type}/${slug}`;
 
       documents.push({
         ...parsed,

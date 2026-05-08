@@ -46,4 +46,9 @@ describe("isSafePath", () => {
     const filePath = path.join(FIXTURE_DOCS, "build", "index.md");
     expect(isSafePath(FIXTURE_DOCS, filePath)).toBe(false);
   });
+
+  it("does NOT block a directory named 'builder'", () => {
+    const filePath = path.join(FIXTURE_DOCS, "builder", "guide.md");
+    expect(isSafePath(FIXTURE_DOCS, filePath)).toBe(true);
+  });
 });

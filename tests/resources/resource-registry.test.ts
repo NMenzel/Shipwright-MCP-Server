@@ -45,6 +45,13 @@ describe("resolveResource", () => {
     expect(resolved?.id).toBe("standard.test-standard");
   });
 
+  it("resource names are human-readable titles, not raw URIs", () => {
+    const resources = buildResourceList(index);
+    for (const r of resources) {
+      expect(r.name).not.toMatch(/^ai-lab:\/\//);
+    }
+  });
+
   it("returns undefined for an unknown URI", () => {
     const resolved = resolveResource(index, "ai-lab://standard/does-not-exist");
     expect(resolved).toBeUndefined();

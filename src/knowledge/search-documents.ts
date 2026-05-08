@@ -12,12 +12,12 @@ function scoreDocument(doc: KnowledgeDocument, queryTokens: string[]): number {
   const contentTokens = tokenize(doc.content.slice(0, 2000));
 
   for (const qt of queryTokens) {
-    if (titleTokens.some((t) => t.includes(qt))) score += 10;
-    if (descTokens.some((t) => t.includes(qt))) score += 5;
-    if (tagTokens.some((t) => t.includes(qt))) score += 4;
+    if (titleTokens.some((t) => t === qt)) score += 10;
+    if (descTokens.some((t) => t === qt)) score += 5;
+    if (tagTokens.some((t) => t === qt)) score += 4;
     if (doc.id.toLowerCase().includes(qt)) score += 3;
     if (doc.slug.toLowerCase().includes(qt)) score += 3;
-    if (contentTokens.some((t) => t.includes(qt))) score += 1;
+    if (contentTokens.some((t) => t === qt)) score += 1;
   }
 
   return score;
@@ -47,6 +47,10 @@ export function searchDocuments(
 ): SearchResult[] {
   const { type, tags, limit = 10 } = options;
   const queryTokens = tokenize(query);
+
+  if (queryTokens.length === 0) {
+    throw new Error("Search query contains no searchable terms");
+  }
 
   let candidates = index.documents;
 

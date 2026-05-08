@@ -26,7 +26,6 @@ export function searchKnowledge(index: KnowledgeIndex, rawInput: unknown) {
       description: r.document.description,
       type: r.document.type,
       uri: r.document.uri,
-      path: r.document.path,
       tags: r.document.tags,
       score: r.score,
       excerpt: r.excerpt,
